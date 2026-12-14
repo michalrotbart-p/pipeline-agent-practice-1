@@ -1,0 +1,8 @@
+{
+  "name": "pipeline-agent-practice",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install pytest requests pandas pyarrow duckdb || true",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "GitHub.copilot", "GitHub.copilot-chat"] }
+  }
+}
