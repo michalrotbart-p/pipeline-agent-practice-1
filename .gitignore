@@ -1,0 +1,8 @@
+data/
+data_small/
+out/
+state/
+vendor/mock_llm/stats.json
+__pycache__/
+.pytest_cache/
+.DS_Store
