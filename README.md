@@ -31,7 +31,10 @@ restartable**: batch2 builds on the state left by batch1, and re-running the sam
 
 ### Part 1: pipeline
 
-1. Ingest and validate. Unusable records go to `out/rejected.csv`, they must never crash the run.
+1. Ingest and validate. Invalid JSON and records with a missing or blank `ticket_id` or
+   `customer_id`, or an invalid `created_at`, are excluded and recorded in `out/rejected.csv`.
+   A null `updated_at` (including `"N/A"`) is stored as null and treated as older than any
+   timestamped version. Other records that fail validation stop the run.
 2. Reconcile: one row per ticket, the latest `updated_at` wins. Late-arriving older versions are ignored.
 3. **Redact PII (emails, phone numbers) before anything leaves your machine.** The vendor must never
    receive PII.
